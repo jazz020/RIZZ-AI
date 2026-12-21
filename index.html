@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIZZ AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at top,#32104f,#100b1c 55%,#080711);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+.app{max-width:480px;margin:auto;padding:25px 18px 40px}
+.header{text-align:center;padding:25px 0}
+.logo{
+ font-size:37px;font-weight:900;letter-spacing:2px;
+ background:linear-gradient(90deg,#e6a6ff,#a56bff,#ff8fcf);
+ -webkit-background-clip:text;color:transparent;
+}
+.tagline{color:#c4afd5;font-size:13px;margin-top:8px}
+.welcome{
+ background:linear-gradient(135deg,#32164e,#19132d);
+ border:1px solid #7546a0;border-radius:20px;
+ padding:20px;margin:15px 0 25px;
+}
+.welcome h2{margin:0 0 10px;font-size:19px}
+.welcome p{color:#d4c6e2;font-size:14px;line-height:1.6;margin:0}
+.section-title{font-size:16px;margin:25px 3px 13px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{
+ border-radius:18px;padding:18px 14px;min-height:112px;
+ border:1px solid #ffffff24;cursor:pointer;color:white;
+ text-align:left;transition:.2s;
+}
+.mode:active{transform:scale(.97)}
+.mode .emoji{font-size:27px;display:block;margin-bottom:10px}
+.mode strong{font-size:15px;display:block}
+.mode small{display:block;color:#ffffffb8;margin-top:6px}
+.purple{background:linear-gradient(135deg,#6030a0,#29154d)}
+.pink{background:linear-gradient(135deg,#b52d78,#4b174c)}
+.orange{background:linear-gradient(135deg,#b95c24,#57252c)}
+.red{background:linear-gradient(135deg,#a83251,#421c39)}
+.green{background:linear-gradient(135deg,#187b67,#153e48)}
+.blue{background:linear-gradient(135deg,#365da9,#24234f)}
+.dashboard{
+ margin-top:25px;padding:19px;border-radius:18px;
+ background:#1c1730;border:1px solid #604181;
+}
+.dashboard h3{margin:0 0 8px}
+.dashboard p{color:#c6b9d8;font-size:13px;line-height:1.6}
+.premium{
+ margin-top:13px;padding:18px;text-align:center;
+ border-radius:18px;background:linear-gradient(120deg,#6e3ca6,#b04b8c);
+ font-weight:bold;
+}
+.footer{text-align:center;color:#847695;font-size:11px;margin-top:25px}
+button{font:inherit}
+</style>
+</head>
+<body>
+<main class="app">
+ <header class="header">
+  <div class="logo">RIZZ AI 💜</div>
+  <div class="tagline">YOUR PERSONAL AI WINGMAN</div>
+ </header>
+
+ <section class="welcome">
+  <h2>Welcome to your RIZZ zone! ✨</h2>
+  <p>Need a smooth comeback, a romantic message, or help keeping a conversation alive? Choose your vibe and let RIZZ AI handle the words.</p>
+ </section>
+
+ <h3 class="section-title">Choose your vibe 👇</h3>
+
+ <section class="modes">
+  <button class="mode purple" onclick="choose('Smooth Mode')">
+   <span class="emoji">😎</span><strong>Smooth Rizz</strong><small>Cool & confident</small>
+  </button>
+  <button class="mode pink" onclick="choose('Romantic Mode')">
+   <span class="emoji">💗</span><strong>Romantic Mode</strong><small>Sweet & heartfelt</small>
+  </button>
+  <button class="mode orange" onclick="choose('Funny Mode')">
+   <span class="emoji">😂</span><strong>Funny Mode</strong><small>Make them laugh</small>
+  </button>
+  <button class="mode red" onclick="choose('Savage Mode')">
+   <span class="emoji">🔥</span><strong>Savage Mode</strong><small>Witty & bold</small>
+  </button>
+  <button class="mode green" onclick="choose('Pidgin Mode')">
+   <span class="emoji">🇨🇲</span><strong>Pidgin Mode</strong><small>Local flavour</small>
+  </button>
+  <button class="mode blue" onclick="choose('Dating Coach')">
+   <span class="emoji">💬</span><strong>Dating Coach</strong><small>Smart advice</small>
+  </button>
+ </section>
+
+ <section class="dashboard">
+  <h3>👤 My Dashboard</h3>
+  <p>Your account, free replies and premium membership will appear here.</p>
+ </section>
+
+ <section class="premium" onclick="choose('Go Premium')">
+  👑 EXPLORE PREMIUM PLANS
+ </section>
+
+ <div class="footer">RIZZ AI • YOUR WORDS, UPGRADED 💜</div>
+</main>
+
+<script>
+function choose(mode){
+ const telegram = window.Telegram && window.Telegram.WebApp;
+ if(telegram && telegram.sendData){
+  telegram.sendData(mode);
+ }else{
+  alert(mode + " selected! Open RIZZ AI inside Telegram to continue.");
+ }
+}
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body>
+</html>
